@@ -10,4 +10,5 @@ Preview: `./serve.sh` then open http://localhost:8080
 - `js/page.js` loads screenshots into the striped placeholders
 - `img/` put screenshots here: `rac1.jpg`, `rac2.jpg`, `rac3.jpg`, `deadlocked.jpg`, `daino-arena.jpg` (16:9). Only our own captures, no extracted game assets.
 
+The site's own code is MIT ([LICENSE](LICENSE)), RAC-Native contributors ([CREDITS.md](CREDITS.md)).
 Fonts: Chakra Petch and Hanken Grotesk (SIL OFL, in `fonts/`). three.js: MIT (`js/three-LICENSE.txt`).
