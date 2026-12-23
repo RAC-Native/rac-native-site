@@ -31,7 +31,7 @@ In `index.html`, `data-when="soon"` marks what shows before the release and `dat
 
 ## Licence
 
-The site's code is under the [MIT licence](LICENSE). It does not cover the screenshots: the games they show belong to
+The site's code is under the [MIT licence](LICENSE) (RAC-Native contributors, see [CREDITS.md](CREDITS.md)). It does not cover the screenshots: the games they show belong to
 their owners. Fonts: Chakra Petch and Hanken Grotesk (SIL OFL, `fonts/`). three.js: MIT (`js/three-LICENSE.txt`).
 
 *Ratchet & Clank* is a trademark of Sony Interactive Entertainment. This project is not affiliated with, authorised or
