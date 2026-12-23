@@ -4,12 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAC Native: Ratchet &amp; Clank, rebuilt for PC</title>
-<meta name="description" content="Unofficial native PC versions of Ratchet & Clank 1, 2, 3 and Deadlocked, running on one shared open-source engine.">
+<meta name="description" content="Ratchet &amp; Clank 1, 2, 3 and Deadlocked as native PC games, built from your own disc. An unofficial, open-source fan project.">
+<meta name="theme-color" content="#0d0b26">
+<link rel="canonical" href="https://rac-native.github.io/rac-native-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAC Native">
+<meta property="og:title" content="RAC Native: Ratchet &amp; Clank, rebuilt for PC">
+<meta property="og:description" content="Ratchet &amp; Clank 1, 2, 3 and Deadlocked as native PC games, built from your own disc. An unofficial, open-source fan project.">
+<meta property="og:url" content="https://rac-native.github.io/rac-native-site/">
+<meta property="og:image" content="https://rac-native.github.io/rac-native-site/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RAC Native, over a star system of four planets around a gear">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M20 3 35 11.5v17L20 37 5 28.5v-17Z%22 fill=%22%23a46cff%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%226%22 fill=%22%23140f38%22/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="skip" href="#games">Skip to the games</a>
 <canvas id="space" aria-hidden="true"></canvas>
 
 <header class="bar">
@@ -21,6 +34,7 @@
     <a href="#games">Games</a>
     <a href="#engine">Engine</a>
     <a href="https://github.com/RAC-Native">GitHub</a>
+    <a href="https://www.youtube.com/@Daino_Selvatico">YouTube</a>
     <a class="nav-cta" href="#launcher">Launcher</a>
   </nav>
 </header>
@@ -30,9 +44,9 @@
   <section class="hero">
     <div class="hero-copy">
       <h1 class="hero-title"><span>RAC</span> <span>Native</span></h1>
-      <p class="lede">Ratchet &amp; Clank 1, 2, 3 and Deadlocked, rebuilt as real PC games. No emulator. One shared engine underneath all four.</p>
+      <p class="lede">Ratchet &amp; Clank 1, 2, 3 and Deadlocked, as real PC games, built from your own disc. No emulator. One shared engine underneath all four.</p>
       <div class="actions">
-        <a class="btn btn-main" href="#launcher">Get the launcher</a>
+        <a class="btn btn-main" href="#launcher"><span data-when="soon">See the launcher</span><span data-when="released" hidden>Get the launcher</span></a>
         <a class="btn btn-ghost" href="#games">See the games</a>
       </div>
     </div>
@@ -42,50 +56,58 @@
     <h2 id="games-h" class="section-title">Four games, one route</h2>
     <div class="game-grid">
       <article class="game" data-planet="rac1" style="--hue: var(--rac1)">
-        <figure class="shot" data-src="img/rac1.jpg"><figcaption>img/rac1.jpg</figcaption></figure>
+        <img class="shot" src="img/rac1-640.webp" srcset="img/rac1-640.webp 640w, img/rac1-1280.webp 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1180px) 46vw, 23vw" width="640" height="360" loading="lazy" decoding="async" alt="Ratchet on the wooden pier of Pokitaru, with the sea and the jungle behind him">
         <div class="game-body">
           <h3>Ratchet &amp; Clank</h3>
-          <p>The furthest along: modern controls, any resolution, an editor, a modding SDK and two-player co-op, split-screen and online.</p>
+          <p class="version"><span data-when="soon">0.9 coming soon, <a href="https://github.com/RAC-Native/rac1-native-game/releases/latest">0.8.3 is out</a></span><span data-when="released" hidden>Version 0.9</span></p>
+          <p>The furthest along. Every planet is playable. 0.9 adds multiplayer, new menus that work with the mouse, and Lock-Strafe controls.</p>
           <ol class="route" aria-label="Progress">
-            <li class="done">Native</li><li class="done">Engine</li><li class="now">Multiplayer</li><li>1.0</li>
+            <li class="done">Native<span class="vh"> (done)</span></li><li class="done">Engine<span class="vh"> (done)</span></li><li class="now">Multiplayer<span class="vh"> (in progress)</span></li><li>1.0</li>
           </ol>
-          <a class="repo" href="https://github.com/RAC-Native/rac1-native-game">Source code</a>
+          <p class="needs">Linux, Windows and macOS (Apple Silicon). US or European disc.</p>
+          <p class="links"><a data-href="https://github.com/RAC-Native/rac1-native-game/releases/latest" data-when="released" hidden>Download</a><a href="https://github.com/RAC-Native/rac1-native-game">Source code</a><a href="https://github.com/RAC-Native/rac1-native-game/issues">Issues</a></p>
         </div>
       </article>
 
       <article class="game" data-planet="rac2" style="--hue: var(--rac2)">
-        <figure class="shot" data-src="img/rac2.jpg"><figcaption>img/rac2.jpg</figcaption></figure>
+        <img class="shot" src="img/rac2-640.webp" srcset="img/rac2-640.webp 640w, img/rac2-1280.webp 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1180px) 46vw, 23vw" width="640" height="360" loading="lazy" decoding="async" alt="Ratchet grinding a rail between trains above the water, inside a blue shield">
         <div class="game-body">
           <h3>Going Commando</h3>
-          <p>Playable and fairly stable, still early. Moving onto the engine's renderer, with better shadows and wide-screen support.</p>
+          <p class="version"><span data-when="soon">0.2 coming soon, <a href="https://github.com/RAC-Native/rac2-native-game/releases/latest">0.1.0 is out</a></span><span data-when="released" hidden>Version 0.2</span></p>
+          <p>Playable from start to end. 0.2 moves it onto the shared engine, with sharp new menus, over-the-shoulder aiming and ultrawide fixes.</p>
           <ol class="route" aria-label="Progress">
-            <li class="done">Native</li><li class="now">Engine</li><li>Multiplayer</li><li>1.0</li>
+            <li class="done">Native<span class="vh"> (done)</span></li><li class="done">Playable<span class="vh"> (done)</span></li><li class="now">Engine<span class="vh"> (in progress)</span></li><li>1.0</li>
           </ol>
-          <a class="repo" href="https://github.com/RAC-Native/rac2-native-game">Source code</a>
+          <p class="needs">Linux, Windows and macOS (Apple Silicon). US disc.</p>
+          <p class="links"><a data-href="https://github.com/RAC-Native/rac2-native-game/releases/latest" data-when="released" hidden>Download</a><a href="https://github.com/RAC-Native/rac2-native-game">Source code</a><a href="https://github.com/RAC-Native/rac2-native-game/issues">Issues</a></p>
         </div>
       </article>
 
       <article class="game" data-planet="rac3" style="--hue: var(--rac3)">
-        <figure class="shot" data-src="img/rac3.jpg"><figcaption>img/rac3.jpg</figcaption></figure>
+        <img class="shot" src="img/rac3-640.webp" srcset="img/rac3-640.webp 640w, img/rac3-1280.webp 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1180px) 46vw, 23vw" width="640" height="360" loading="lazy" decoding="async" alt="Ratchet firing in a city square on Marcadia, with allied troopers around him">
         <div class="game-body">
           <h3>Up Your Arsenal</h3>
-          <p>The engine was born from this one, and it already runs on it. Its online mode is being rebuilt on modern netcode.</p>
+          <p class="version"><span data-when="soon">0.1 coming soon</span><span data-when="released" hidden>Version 0.1, first public release</span></p>
+          <p>New to the family. The story is playable, with ultrawide, modern lighting, new menus and keyboard and mouse. Still in testing: expect bugs.</p>
           <ol class="route" aria-label="Progress">
-            <li class="done">Native</li><li class="done">Engine</li><li class="now">Multiplayer</li><li>1.0</li>
+            <li class="done">Native<span class="vh"> (done)</span></li><li class="done">Engine<span class="vh"> (done)</span></li><li class="now">Playtest<span class="vh"> (in progress)</span></li><li>1.0</li>
           </ol>
-          <p class="repo repo-soon">Code opens when it plays start to finish</p>
+          <p class="needs">Linux and Windows. US disc.</p>
+          <p class="links"><a data-href="https://github.com/RAC-Native/rac3-native-game/releases/latest" data-when="released" hidden>Download</a><a data-href="https://github.com/RAC-Native/rac3-native-game" data-when="released" hidden>Source code</a><a data-href="https://github.com/RAC-Native/rac3-native-game/issues" data-when="released" hidden>Issues</a><span data-when="soon">The code opens with the first release</span></p>
         </div>
       </article>
 
       <article class="game" data-planet="dl" style="--hue: var(--dl)">
-        <figure class="shot" data-src="img/deadlocked.jpg"><figcaption>img/deadlocked.jpg</figcaption></figure>
+        <img class="shot" src="img/deadlocked-640.webp" srcset="img/deadlocked-640.webp 640w, img/deadlocked-1280.webp 1280w" sizes="(max-width: 620px) 92vw, (max-width: 1180px) 46vw, 23vw" width="640" height="360" loading="lazy" decoding="async" alt="Ratchet in red armour, running and firing at a group of robots on Catacrom Four">
         <div class="game-body">
           <h3>Deadlocked</h3>
-          <p>The arena game. The engine is being shaped around its co-op and larger battles before it moves over.</p>
+          <p class="version">In heavy development</p>
+          <p>The arena game, and the youngest port. Its first levels run, slowly for now, and it saves. There is nothing to download yet.</p>
           <ol class="route" aria-label="Progress">
-            <li class="now">Native</li><li>Engine</li><li>Multiplayer</li><li>1.0</li>
+            <li class="done">Boots<span class="vh"> (done)</span></li><li class="now">Levels<span class="vh"> (in progress)</span></li><li>Release</li><li>1.0</li>
           </ol>
-          <p class="repo repo-soon">Code opens later</p>
+          <p class="needs">No date yet.</p>
+          <p class="links"><span>The code opens later</span></p>
         </div>
       </article>
     </div>
@@ -94,45 +116,60 @@
   <section class="engine" id="engine" aria-labelledby="engine-h">
     <div class="engine-intro">
       <h2 id="engine-h" class="section-title">One engine under all four</h2>
-      <p>Every fix lands once and every game gets it. Vulkan or OpenGL, any resolution and ultrawide, on Linux, Windows and macOS, tuned to run well on integrated graphics.</p>
-      <a class="repo" href="https://github.com/RAC-Native/rac-engine">rac-engine source code</a>
+      <p>rac-engine holds what the games have in common: controls, sound, saves, menus, game math and online play. When something is fixed there, every game can pick it up.</p>
+      <p>Your disc's own code is translated on your PC, once, and then runs natively. There is no emulator behind it.</p>
+      <a class="repo" href="https://github.com/RAC-Native/rac-engine">Engine source code</a>
     </div>
     <div class="feature" id="online">
+      <img class="pic" src="img/split-640.webp" srcset="img/split-640.webp 640w, img/split-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 30vw" width="640" height="360" loading="lazy" decoding="async" alt="Two players in split screen, on the Rilgar waterfront at night">
       <h3>Play together</h3>
-      <p>Co-op for every campaign, even the ones that never had it. Stay together on one planet, or roam freely with shared progress. Split-screen, LAN, or online through RAC Native Network, a lobby server you can also host yourself.</p>
+      <p>In Ratchet &amp; Clank, from 0.9: split screen for two to four players, local network and online. Stay on one planet in Co-op, or share progress and roam freely.</p>
+      <p>Online games go through <a href="https://github.com/RAC-Native/rac-native-network">RAC Native Network</a>, a lobby server you can also host yourself.</p>
     </div>
     <div class="feature" id="modding">
-      <h3>Build your own levels</h3>
-      <p>The editor opens the original levels: move crates, relight a planet, change the sky, then play it straight away. First test case: Daino's Arena, a challenge arena on a lava lake, built from scratch.</p>
+      <img class="pic" src="img/arena-640.webp" srcset="img/arena-640.webp 640w, img/arena-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 30vw" width="640" height="360" loading="lazy" decoding="async" alt="Ratchet in Daino's Arena, on the glowing floor of the Hot Zone challenge">
+      <h3>Make your own mods</h3>
+      <p>Ratchet &amp; Clank takes texture and sound swaps, new levels and plugins. Daino's Arena, a challenge arena on a lava lake, comes with it as an example.</p>
+      <p>The tools are young: mods made before 1.0 will probably need an update. <a href="https://github.com/RAC-Native/rac1-native-game/blob/main/docs/mods.md">How mods work</a></p>
     </div>
   </section>
 
   <section class="launcher" id="launcher" aria-labelledby="launcher-h">
-    <div>
+    <div class="launcher-copy">
       <h2 id="launcher-h" class="section-title">RAC Native Launcher</h2>
-      <p>One app installs, updates and starts every game, set up from your own copy of the original disc. Downloads open with Ratchet &amp; Clank 1.0.</p>
+      <p>One app to install, update, set up and start the games, with a mouse, a keyboard or a controller. Give it an image of your own disc: it builds the game on your PC, so the first install takes a while.</p>
+      <div class="downloads">
+        <p class="soon-note" data-when="soon">Coming soon for Linux and Windows</p>
+        <a class="btn btn-main" data-href="https://github.com/RAC-Native/rac-native-launcher/releases" data-when="released" hidden>Download for Windows</a>
+        <a class="btn btn-main" data-href="https://github.com/RAC-Native/rac-native-launcher/releases" data-when="released" hidden>Download for Linux</a>
+      </div>
+      <div class="oneline" data-when="released" hidden>
+        <p id="oneline-h">Or install it on Linux with one line:</p>
+        <div class="cmd"><code id="cmd" tabindex="0" aria-labelledby="oneline-h">curl -fsSL https://raw.githubusercontent.com/RAC-Native/rac-native-launcher/main/install.sh | sh</code><button type="button" id="copy">Copy</button></div>
+        <p class="links"><a data-href="https://github.com/RAC-Native/rac-native-launcher" data-when="released" hidden>Source code</a><a data-href="https://github.com/RAC-Native/rac-native-launcher/issues" data-when="released" hidden>Issues</a></p>
+      </div>
+      <p class="small">The launcher is in beta. On a Mac, install Ratchet &amp; Clank or Going Commando from its own repository.</p>
     </div>
-    <div class="downloads">
-      <a class="btn btn-main" aria-disabled="true">Linux</a>
-      <a class="btn btn-main" aria-disabled="true">Windows</a>
-      <a class="btn btn-main" aria-disabled="true">macOS</a>
-      <a class="repo" href="https://github.com/RAC-Native/rac-native-launcher">Build it from source</a>
-    </div>
+    <img class="pic" src="img/launcher-640.webp" srcset="img/launcher-640.webp 640w, img/launcher-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 30vw" width="640" height="400" loading="lazy" decoding="async" alt="The launcher: a large orange planet for Ratchet &amp; Clank, and the four games along a route below">
   </section>
 </main>
 
 <footer class="foot">
   <div class="foot-links">
-    <a href="https://github.com/RAC-Native">GitHub organization</a>
-    <a href="https://github.com/RAC-Native/rac-engine">Engine</a>
+    <a href="https://github.com/RAC-Native">GitHub</a>
+    <a href="https://www.youtube.com/@Daino_Selvatico">YouTube dev updates</a>
     <a href="https://github.com/RAC-Native/rac1-native-game">Ratchet &amp; Clank</a>
     <a href="https://github.com/RAC-Native/rac2-native-game">Going Commando</a>
-    <a href="https://github.com/RAC-Native/rac-native-launcher">Launcher</a>
+    <a data-href="https://github.com/RAC-Native/rac3-native-game" data-when="released" hidden>Up Your Arsenal</a>
+    <a href="https://github.com/RAC-Native/rac-engine">Engine</a>
+    <a data-href="https://github.com/RAC-Native/rac-native-launcher" data-when="released" hidden>Launcher</a>
+    <a href="https://github.com/RAC-Native/rac-native-network">Network</a>
   </div>
-  <p class="legal">RAC Native is a fan project. It is not made, endorsed or supported by Insomniac Games or Sony Interactive Entertainment. It contains no game data: you need your own copy of each game.</p>
+  <p class="legal">RAC Native is an unofficial fan project. Ratchet &amp; Clank is a trademark of Sony Interactive Entertainment. This project is not affiliated with, authorised or endorsed by Sony Interactive Entertainment or Insomniac Games. It includes no game data: you need your own copy of each game. The code is open source under the MIT licence.</p>
 </footer>
 
+<script src="js/config.js"></script>
+<script src="js/page.js"></script>
 <script type="module" src="js/scene.js"></script>
-<script src="js/page.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // RAC Native: the "route" scene.
 // A toon-shaded star system: the engine is a gear-core at the centre, each game a planet
 // on its own orbit, with loose bolts drifting through. Scrolling flies the camera from
-// stop to stop (one stop per page section, see data-stop in index.html).
+// the hero to a map view at the end of the page, and leans toward the game card under the pointer.
 // Built for modest integrated GPUs: low-poly meshes, one shadowless light, capped pixel
 // ratio that drops further if frames run slow, and no rendering while the tab is hidden.
 import * as THREE from './three.module.min.js';
@@ -131,7 +131,7 @@ const ORBIT_TILT = 0.18;
 const planetDefs = [
   { key: 'rac1', color: COLORS.rac1, r: 1.9, orbit: 10, angle: 2.3, speed: 0.022, seed: 1.2 },
   { key: 'rac2', color: COLORS.rac2, r: 2.2, orbit: 15, angle: 0.4, speed: 0.016, seed: 4.1 },
-  { key: 'rac3', color: COLORS.rac3, r: 2.6, orbit: 20.5, angle: 3.9, speed: 0.012, seed: 2.6, ring: true },
+  { key: 'rac3', color: COLORS.rac3, r: 2.6, orbit: 20.5, angle: 4.75, speed: 0.012, seed: 2.6, ring: true },
   { key: 'dl', color: COLORS.dl, r: 2.3, orbit: 26, angle: 5.4, speed: 0.009, seed: 7.3, station: true },
 ];
 const orbitRoot = new THREE.Group();
