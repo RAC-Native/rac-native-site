@@ -273,8 +273,14 @@ function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  // narrow screens: pull back a little so planets are not cut off
-  camera.fov = w < h ? 58 : 42;
+  if (w <= 620 || w / h <= 0.8) {
+    // Frame the gear above the title on narrow and portrait screens.
+    camera.fov = 85;
+    camera.setViewOffset(w, h, h * 0.16, h * 0.27, w, h);
+  } else {
+    camera.clearViewOffset();
+    camera.fov = THREE.MathUtils.clamp(80 * h / w, 50, 68);
+  }
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
