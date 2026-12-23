@@ -128,11 +128,12 @@ function planetGeometry(radius, seed, bumps) {
 }
 
 const ORBIT_TILT = 0.18;
+// one shared speed: neighbours are wide enough to touch (rac3's ring above all), so they must never line up
 const planetDefs = [
-  { key: 'rac1', color: COLORS.rac1, r: 1.9, orbit: 10, angle: 2.3, speed: 0.022, seed: 1.2 },
-  { key: 'rac2', color: COLORS.rac2, r: 2.2, orbit: 15, angle: 0.4, speed: 0.016, seed: 4.1 },
+  { key: 'rac1', color: COLORS.rac1, r: 1.9, orbit: 10, angle: 2.3, speed: 0.012, seed: 1.2 },
+  { key: 'rac2', color: COLORS.rac2, r: 2.2, orbit: 15, angle: 0.4, speed: 0.012, seed: 4.1 },
   { key: 'rac3', color: COLORS.rac3, r: 2.6, orbit: 20.5, angle: 4.75, speed: 0.012, seed: 2.6, ring: true },
-  { key: 'dl', color: COLORS.dl, r: 2.3, orbit: 26, angle: 5.4, speed: 0.009, seed: 7.3, station: true },
+  { key: 'dl', color: COLORS.dl, r: 2.3, orbit: 26, angle: 5.4, speed: 0.012, seed: 7.3, station: true },
 ];
 const orbitRoot = new THREE.Group();
 orbitRoot.rotation.x = ORBIT_TILT;
@@ -189,6 +190,22 @@ for (let i = 0; i < NUTS; i++) {
   });
 }
 orbitRoot.add(nuts);
+
+// keep the bolts out of the planets: near one, a bolt is pushed outwards, smoothly, to stay clear of its
+// surface, ring or station. The widest (the ring) goes first, so that a planet's own body has the last word.
+const clearings = planetDefs.map((d) => {
+  const reach = d.ring ? d.r * 2.25 : d.station ? Math.hypot(d.r * 1.9, d.r * 0.5) + 0.8 : d.r * 1.14;
+  const inner = reach + 0.75; // 0.75: the largest bolt, with its thickness
+  return { d, inner, outer: inner * 1.6, x: 0, z: 0 };
+}).sort((a, b) => b.inner - a.inner);
+function keepClear(p) {
+  for (const c of clearings) {
+    const x = p.x - c.x, z = p.z - c.z, dist = Math.hypot(x, p.y, z) || 0.001;
+    if (dist >= c.outer) continue;
+    const k = (c.inner + dist * (1 - c.inner / c.outer)) / dist;
+    p.set(c.x + x * k, p.y * k, c.z + z * k);
+  }
+}
 
 // network arcs between planets (shown at the online stop)
 const netPairs = [['rac1', 'rac2'], ['rac2', 'rac3'], ['rac3', 'dl'], ['rac1', 'rac3'], ['rac2', 'dl'], ['dl', 'rac1']];
@@ -285,6 +302,10 @@ function place(time, dt) {
   const pulse = 1 + Math.sin(tt * 2.2) * 0.04;
   heart.scale.setScalar(pulse);
 
+  for (const c of clearings) {
+    const a = c.d.angle + tt * c.d.speed;
+    c.x = Math.cos(a) * c.d.orbit; c.z = -Math.sin(a) * c.d.orbit;
+  }
   const spinBoost = 1 + Math.min(Math.abs(scrollVel) * 0.02, 6);
   for (let i = 0; i < NUTS; i++) {
     const n = nutData[i];
@@ -292,6 +313,7 @@ function place(time, dt) {
     nutQ.setFromEuler(nutE);
     nutS.setScalar(n.scale);
     tmpM.copy(n.pos); tmpM.y += Math.sin(tt * 0.5 + n.bob) * 0.6;
+    keepClear(tmpM);
     nutM.compose(tmpM, nutQ, nutS);
     nuts.setMatrixAt(i, nutM);
   }
