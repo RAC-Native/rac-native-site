@@ -289,7 +289,7 @@ resize();
 const mouse = new THREE.Vector2();
 addEventListener('pointermove', (e) => { mouse.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
 
-let lastScroll = scrollY, scrollVel = 0;
+let lastScroll = scrollY, scrollVel = 0, nutTime = 0;
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 const nutM = new THREE.Matrix4(), nutQ = new THREE.Quaternion(), nutS = new THREE.Vector3(), nutE = new THREE.Euler();
 
@@ -312,10 +312,11 @@ function place(time, dt) {
     const a = c.d.angle + tt * c.d.speed;
     c.x = Math.cos(a) * c.d.orbit; c.z = -Math.sin(a) * c.d.orbit;
   }
-  const spinBoost = 1 + Math.min(Math.abs(scrollVel) * 0.02, 6);
+  // the bolts have their own clock: scrolling makes it run a little faster, so they never jump
+  if (!reduceMotion) nutTime += dt * (1 + Math.min(Math.abs(scrollVel) * 0.005, 0.5));
   for (let i = 0; i < NUTS; i++) {
     const n = nutData[i];
-    nutE.set(n.rot.x + tt * n.spin.x * spinBoost, n.rot.y + tt * n.spin.y * spinBoost, n.rot.z + tt * n.spin.z);
+    nutE.set(n.rot.x + nutTime * n.spin.x, n.rot.y + nutTime * n.spin.y, n.rot.z + nutTime * n.spin.z);
     nutQ.setFromEuler(nutE);
     nutS.setScalar(n.scale);
     tmpM.copy(n.pos); tmpM.y += Math.sin(tt * 0.5 + n.bob) * 0.6;
