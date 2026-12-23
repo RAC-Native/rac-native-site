@@ -1,6 +1,6 @@
 # RAC Native website
 
-The page of the RAC Native project: https://rac-native.github.io/rac-native-site/
+The page of the RAC Native project: https://rac-native.github.io/
 
 A static site: no build step, no framework, no cookies, no analytics. GitHub Pages serves the `main` branch as it is.
 
@@ -26,6 +26,7 @@ In `index.html`, `data-when="soon"` marks what shows before the release and `dat
 - `css/site.css`: styles and colours (palette at the top).
 - `js/scene.js`: the 3D star system (three.js, vendored in `js/`).
 - `js/page.js`: the release switch, the top bar, the copy button.
+- `rac-native-site/`: sends visitors of the first address (until 2026-12-23) to the current one.
 - `img/`: screenshots of the ports, in two widths, and `preview.jpg` for link previews. Screenshots only: never files
   extracted from a game.
 
