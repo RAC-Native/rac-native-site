@@ -147,6 +147,7 @@ main > section { scroll-margin-top: 70px; }
 }
 .engine p { margin: 0 0 1rem; max-width: 60ch; }
 .engine .repo { color: var(--main); }
+.engine-intro h3 { font: 700 1.35rem var(--display); margin: 2.2rem 0 .5rem; color: var(--amber); scroll-margin-top: 90px; }
 .feature { border-left: 1px solid #302958; padding-left: 20px; }
 .feature .pic { margin-bottom: 1rem; }
 .feature a { color: var(--main); }

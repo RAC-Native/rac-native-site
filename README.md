@@ -30,6 +30,10 @@ In `index.html`, `data-when="soon"` marks what shows before the release and `dat
 - `img/`: screenshots of the ports, in two widths, and `preview.jpg` for link previews. Screenshots only: never files
   extracted from a game.
 
+## How we use AI
+
+RAC Native is a fan project led by people and built with heavy use of AI coding tools, mainly Claude. AI writes much of the code. We decide what to build, set the direction and playtest the games. The code is public, so you can judge it for yourself.
+
 ## Licence
 
 The site's code is under the [MIT licence](LICENSE) (RAC-Native contributors, see [CREDITS.md](CREDITS.md)). It does not cover the screenshots: the games they show belong to
